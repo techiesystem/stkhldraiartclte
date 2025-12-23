@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stakeholder-Specific AI Transformation Articulation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+    <style>
+        :root {
+            --executive: #1e40af;
+            --executive-light: #dbeafe;
+            --hr: #7c3aed;
+            --hr-light: #f3e8ff;
+            --it: #059669;
+            --it-light: #d1fae5;
+            --ops: #dc2626;
+            --ops-light: #fee2e2;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --gray-light: #f9fafb;
+            --border-radius: 16px;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .main-header {
+            text-align: center;
+            padding: 60px 40px 40px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .main-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            z-index: -1;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .framework-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            margin-top: 10px;
+        }
+        
+        /* Stakeholder Navigation */
+        .stakeholder-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stakeholder-tab {
+            padding: 18px 32px;
+            background: white;
+            border-radius: var(--border-radius);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stakeholder-tab:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stakeholder-tab.active {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .tab-executive.active {
+            border-color: var(--executive);
+            color: var(--executive);
+        }
+        
+        .tab-hr.active {
+            border-color: var(--hr);
+            color: var(--hr);
+        }
+        
+        .tab-it.active {
+            border-color: var(--it);
+            color: var(--it);
+        }
+        
+        .tab-ops.active {
+            border-color: var(--ops);
+            color: var(--ops);
+        }
+        
+        /* Content Area */
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        
+        .stakeholder-content {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+        
+        .stakeholder-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Stakeholder Card */
+        .stakeholder-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-header {
+            padding: 40px 40px 30px;
+            color: white;
+            position: relative;
+        }
+        
+        .header-executive {
+            background: linear-gradient(135deg, var(--executive) 0%, #3b82f6 100%);
+        }
+        
+        .header-hr {
+            background: linear-gradient(135deg, var(--hr) 0%, #a855f7 100%);
+        }
+        
+        .header-it {
+            background: linear-gradient(135deg, var(--it) 0%, #10b981 100%);
+        }
+        
+        .header-ops {
+            background: linear-gradient(135deg, var(--ops) 0%, #f97316 100%);
+        }
+        
+        .stakeholder-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+        
+        .stakeholder-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .stakeholder-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .focus-badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .focus-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Card Content */
+        .card-content {
+            padding: 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .quote-section {
+            flex-grow: 1;
+        }
+        
+        .quote-block {
+            background: var(--gray-light);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            position: relative;
+            border-left: 5px solid;
+        }
+        
+        .quote-executive {
+            border-color: var(--executive);
+            background: var(--executive-light);
+        }
+        
+        .quote-hr {
+            border-color: var(--hr);
+            background: var(--hr-light);
+        }
+        
+        .quote-it {
+            border-color: var(--it);
+            background: var(--it-light);
+        }
+        
+        .quote-ops {
+            border-color: var(--ops);
+            background: var(--ops-light);
+        }
+        
+        .quote-block::before {
+            content: "“";
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 6rem;
+            color: rgba(0, 0, 0, 0.08);
+            font-family: Georgia, serif;
+        }
+        
+        .highlight {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        
+        .quote-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* Key Points Grid */
+        .key-points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .key-point {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border-top: 4px solid;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .key-point:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .key-point-executive { border-color: var(--executive); }
+        .key-point-hr { border-color: var(--hr); }
+        .key-point-it { border-color: var(--it); }
+        .key-point-ops { border-color: var(--ops); }
+        
+        .key-point h4 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .point-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+        
+        .icon-executive { background: var(--executive); }
+        .icon-hr { background: var(--hr); }
+        .icon-it { background: var(--it); }
+        .icon-ops { background: var(--ops); }
+        
+        /* Benefits Section */
+        .benefits-section {
+            margin-top: 40px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .benefit-card {
+            background: var(--gray-light);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .benefit-executive { background: var(--executive); }
+        .benefit-hr { background: var(--hr); }
+        .benefit-it { background: var(--it); }
+        .benefit-ops { background: var(--ops); }
+        
+        .benefit-content h4 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        /* Pattern Examples */
+        .pattern-examples {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 35px;
+            margin-top: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .pattern-item {
+            background: var(--gray-light);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid;
+            transition: var(--transition);
+        }
+        
+        .pattern-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .pattern-executive { border-color: var(--executive); }
+        .pattern-hr { border-color: var(--hr); }
+        .pattern-it { border-color: var(--it); }
+        .pattern-ops { border-color: var(--ops); }
+        
+        .pattern-item h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        /* Comparison Table */
+        .comparison-section {
+            margin-top: 60px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        
+        .comparison-table th {
+            text-align: left;
+            padding: 20px;
+            background: var(--gray-light);
+            font-weight: 700;
+            border-bottom: 2px solid var(--gray-light);
+        }
+        
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .stakeholder-row {
+            font-weight: 700;
+            color: white;
+        }
+        
+        .row-executive { background: var(--executive); }
+        .row-hr { background: var(--hr); }
+        .row-it { background: var(--it); }
+        .row-ops { background: var(--ops); }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px 30px;
+            margin-top: 60px;
+            color: var(--gray);
+            border-top: 1px solid var(--gray-light);
+        }
+        
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            color: var(--dark);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        
+        .takeaway-box {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--executive);
+        }
+        
+        @media (max-width: 1100px) {
+            .stakeholder-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stakeholder-tab {
+                width: 100%;
+                max-width: 400px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            .main-header {
+                padding: 40px 20px 30px;
+            }
+            
+            .card-header, .card-content {
+                padding: 30px 25px;
+            }
+            
+            .key-points-grid, .benefits-grid, .pattern-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="main-header">
+            <h1>Stakeholder-Specific AI Articulation</h1>
+            <p class="tagline">Tailored messaging framework for different organizational stakeholders in AI transformation initiatives</p>
+            <div class="framework-badge">
+                <i class="fas fa-users"></i>
+                <span>Pattern-Based Communication Strategy</span>
+            </div>
+        </header>
+        
+        <!-- Stakeholder Navigation -->
+        <div class="stakeholder-nav">
+            <div class="stakeholder-tab tab-executive active" data-target="executive">
+                <i class="fas fa-crown"></i>
+                <span>Executives / C-Suite</span>
+            </div>
+            <div class="stakeholder-tab tab-hr" data-target="hr">
+                <i class="fas fa-user-graduate"></i>
+                <span>HR & Learning Leaders</span>
+            </div>
+            <div class="stakeholder-tab tab-it" data-target="it">
+                <i class="fas fa-server"></i>
+                <span>IT & Technology Leaders</span>
+            </div>
+            <div class="stakeholder-tab tab-ops" data-target="ops">
+                <i class="fas fa-chart-line"></i>
+                <span>Operations & Business Leaders</span>
+            </div>
+        </div>
+        
+        <!-- Content Container -->
+        <div class="content-container">
+            
+            <!-- Executive Content -->
+            <div class="stakeholder-content active" id="executive">
+                <div class="stakeholder-card">
+                    <div class="card-header header-executive">
+                        <div class="stakeholder-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="stakeholder-title">C-Suite / Board Level</div>
+                        <div class="stakeholder-subtitle">Strategic Alignment, ROI, and Risk Management</div>
+                        
+                        <div class="focus-badges">
+                            <div class="focus-badge">Return on Investment</div>
+                            <div class="focus-badge">Risk Mitigation</div>
+                            <div class="focus-badge">Strategic Alignment</div>
+                            <div class="focus-badge">Scalable Value</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="quote-section">
+                            <div class="quote-label">
+                                <i class="fas fa-quote-left"></i>
+                                <span>Primary Communication Focus</span>
+                            </div>
+                            
+                            <div class="quote-block quote-executive">
+                                "This approach reduces implementation risk by building on existing workforce architecture rather than creating parallel systems. The investment scales with demonstrated value—we start with patterns proven in pilot teams, then propagate what works. Most importantly, it turns AI from a cost center into a capability multiplier embedded in how we develop talent and deliver value."
+                            </div>
+                        </div>
+                        
+                        <div class="key-points-grid">
+                            <div class="key-point key-point-executive">
+                                <h4>
+                                    <div class="point-icon icon-executive">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    Risk Reduction Strategy
+                                </h4>
+                                <p>Leverage existing organizational structures instead of creating new, unproven systems. This minimizes disruption while maximizing adoption through familiar pathways.</p>
+                            </div>
+                            
+                            <div class="key-point key-point-executive">
+                                <h4>
+                                    <div class="point-icon icon-executive">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    Phased ROI Approach
+                                </h4>
+                                <p>Start small with high-impact patterns, demonstrate value in controlled environments, then scale based on proven results—not theoretical benefits.</p>
+                            </div>
+                            
+                            <div class="key-point key-point-executive">
+                                <h4>
+                                    <div class="point-icon icon-executive">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </div>
+                                    Capability Multiplier
+                                </h4>
+                                <p>Transform AI from an expense line item into a force multiplier that enhances existing talent and processes, creating exponential rather than incremental value.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefits-section">
+                            <h3><i class="fas fa-trophy"></i> Executive Benefits</h3>
+                            <div class="benefits-grid">
+                                <div class="benefit-card">
+                                    <div class="benefit-icon benefit-executive">
+                                        <i class="fas fa-hand-holding-usd"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h4>Capital Efficiency</h4>
+                                        <p>Leverage existing training infrastructure and career pathways instead of building new systems.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="benefit-card">
+                                    <div class="benefit-icon benefit-executive">
+                                        <i class="fas fa-chess-king"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h4>Strategic Alignment</h4>
+                                        <p>AI capabilities directly support business objectives rather than existing as standalone initiatives.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="benefit-card">
+                                    <div class="benefit-icon benefit-executive">
+                                        <i class="fas fa-expand-arrows-alt"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h4>Scalable Foundation</h4>
+                                        <p>Pattern-based approach enables organic growth across business units without constant reinvention.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HR Content -->
+            <div class="stakeholder-content" id="hr">
+                <div class="stakeholder-card">
+                    <div class="card-header header-hr">
+                        <div class="stakeholder-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stakeholder-title">HR & Learning Leaders</div>
+                        <div class="stakeholder-subtitle">Talent Development, Career Pathways, and Skill Relevance</div>
+                        
+                        <div class="focus-badges">
+                            <div class="focus-badge">Talent Development</div>
+                            <div class="focus-badge">Career Pathways</div>
+                            <div class="focus-badge">Skill Relevance</div>
+                            <div class="focus-badge">Psychological Ownership</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="quote-section">
+                            <div class="quote-label">
+                                <i class="fas fa-quote-left"></i>
+                                <span>Primary Communication Focus</span>
+                            </div>
+                            
+                            <div class="quote-block quote-hr">
+                                "We're not adding to the learning burden; we're modernizing existing development paths. By embedding AI patterns into leadership programs, sales training, and technical certification pathways, we ensure these skills are contextually relevant and immediately applicable. This increases psychological ownership—employees see AI competence as career acceleration, not compliance."
+                            </div>
+                        </div>
+                        
+                        <div class="key-points-grid">
+                            <div class="key-point key-point-hr">
+                                <h4>
+                                    <div class="point-icon icon-hr">
+                                        <i class="fas fa-road"></i>
+                                    </div>
+                                    Modernization, Not Addition
+                                </h4>
+                                <p>Update existing career pathways and training programs with AI patterns rather than creating separate, burdensome "AI training" that employees see as extra work.</p>
+                            </div>
+                            
+                            <div class="key-point key-point-hr">
+                                <h4>
+                                    <div class="point-icon icon-hr">
+                                        <i class="fas fa-bullseye"></i>
+                                    </div>
+                                    Contextual Relevance
+                                </h4>
+                                <p>Embed AI patterns directly into role-specific workflows—sales proposals, leadership decision-making, technical problem-solving—making skills immediately applicable.</p>
+                            </div>
+                            
+                            <div class="key-point key-point-hr">
+                                <h4>
+                                    <div class="point-icon icon-hr">
+                                        <i class="fas fa-rocket"></i>
+                                    </div>
+                                    Career Acceleration
+                                </h4>
+                                <p>Position AI competence as a competitive advantage for promotion and advancement, creating intrinsic motivation beyond compliance requirements.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="pattern-examples">
+                            <h3><i class="fas fa-graduation-cap"></i> Learning Integration Examples</h3>
+                            <div class="pattern-grid">
+                                <div class="pattern-item pattern-hr">
+                                    <h4><i class="fas fa-user-tie"></i> Leadership Programs</h4>
+                                    <p>Add "AI-augmented strategic decision making" module to executive development, using real business cases.</p>
+                                </div>
+                                
+                                <div class="pattern-item pattern-hr">
+                                    <h4><i class="fas fa-shopping-cart"></i> Sales Training</h4>
+                                    <p>Incorporate "AI-enhanced client research and proposal development" patterns into sales onboarding.</p>
+                                </div>
+                                
+                                <div class="pattern-item pattern-hr">
+                                    <h4><i class="fas fa-code"></i> Technical Certification</h4>
+                                    <p>Update engineering certifications to include "AI-paired code review and debugging" competencies.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- IT Content -->
+            <div class="stakeholder-content" id="it">
+                <div class="stakeholder-card">
+                    <div class="card-header header-it">
+                        <div class="stakeholder-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stakeholder-title">IT & Technology Leaders</div>
+                        <div class="stakeholder-subtitle">Governance, Security, and Technical Debt Management</div>
+                        
+                        <div class="focus-badges">
+                            <div class="focus-badge">Governance Simplification</div>
+                            <div class="focus-badge">Security Protocols</div>
+                            <div class="focus-badge">Technical Debt</div>
+                            <div class="focus-badge">Shadow IT Reduction</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="quote-section">
+                            <div class="quote-label">
+                                <i class="fas fa-quote-left"></i>
+                                <span>Primary Communication Focus</span>
+                            </div>
+                            
+                            <div class="quote-block quote-it">
+                                "Pattern-based approach actually simplifies governance. Instead of managing 100 different use cases across 20 tools, we define 10 secure, vetted interaction patterns. Each pattern includes approved tools, data handling protocols, and quality checkpoints. This reduces shadow IT while increasing legitimate adoption."
+                            </div>
+                        </div>
+                        
+                        <div class="key-points-grid">
+                            <div class="key-point key-point-it">
+                                <h4>
+                                    <div class="point-icon icon-it">
+                                        <i class="fas fa-filter"></i>
+                                    </div>
+                                    Complexity Reduction
+                                </h4>
+                                <p>Consolidate hundreds of disparate AI use cases into a manageable set of standardized patterns with clear governance and security parameters.</p>
+                            </div>
+                            
+                            <div class="key-point key-point-it">
+                                <h4>
+                                    <div class="point-icon icon-it">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    Built-in Security
+                                </h4>
+                                <p>Each pattern includes pre-vetted tools, data classification handling, and compliance checkpoints—security is designed in, not bolted on.</p>
+                            </div>
+                            
+                            <div class="key-point key-point-it">
+                                <h4>
+                                    <div class="point-icon icon-it">
+                                        <i class="fas fa-ban"></i>
+                                    </div>
+                                    Shadow IT Mitigation
+                                </h4>
+                                <p>Provide secure, approved alternatives to unauthorized tools, channeling innovation into governed pathways that protect organizational assets.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="pattern-examples">
+                            <h3><i class="fas fa-shield-alt"></i> Governance Pattern Framework</h3>
+                            <div class="pattern-grid">
+                                <div class="pattern-item pattern-it">
+                                    <h4><i class="fas fa-tools"></i> Approved Tools Matrix</h4>
+                                    <p>Each pattern specifies which tools are approved for which data classifications (public, internal, confidential).</p>
+                                </div>
+                                
+                                <div class="pattern-item pattern-it">
+                                    <h4><i class="fas fa-exchange-alt"></i> Data Handling Protocols</h4>
+                                    <p>Clear guidelines for data input, processing, and output within each pattern to maintain compliance.</p>
+                                </div>
+                                
+                                <div class="pattern-item pattern-it">
+                                    <h4><i class="fas fa-clipboard-check"></i> Quality Checkpoints</h4>
+                                    <p>Built-in validation steps within each pattern to ensure output quality and compliance before proceeding.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Operations Content -->
+            <div class="stakeholder-content" id="ops">
+                <div class="stakeholder-card">
+                    <div class="card-header header-ops">
+                        <div class="stakeholder-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stakeholder-title">Operations & Business Leaders</div>
+                        <div class="stakeholder-subtitle">Productivity, Quality, and Process Improvement</div>
+                        
+                        <div class="focus-badges">
+                            <div class="focus-badge">Productivity Gains</div>
+                            <div class="focus-badge">Quality Consistency</div>
+                            <div class="focus-badge">Process Improvement</div>
+                            <div class="focus-badge">Global Scalability</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="quote-section">
+                            <div class="quote-label">
+                                <i class="fas fa-quote-left"></i>
+                                <span>Primary Communication Focus</span>
+                            </div>
+                            
+                            <div class="quote-block quote-ops">
+                                "This isn't about 'doing AI'—it's about improving how work gets done. We identify repetitive cognitive tasks in your workflows, define the optimal human-AI handoff points, and create standardized approaches. The benefit? Consistency and scalability. Whether someone's in our Singapore or Berlin office, they're applying the same quality-assured pattern for, say, contract analysis or risk assessment."
+                            </div>
+                        </div>
+                        
+                        <div class="key-points-grid">
+                            <div class="key-point key-point-ops">
+                                <h4>
+                                    <div class="point-icon icon-ops">
+                                        <i class="fas fa-cogs"></i>
+                                    </div>
+                                    Workflow Integration
+                                </h4>
+                                <p>Embed AI patterns directly into existing business processes—contract review, risk assessment, reporting—not as separate "AI tasks."</p>
+                            </div>
+                            
+                            <div class="key-point key-point-ops">
+                                <h4>
+                                    <div class="point-icon icon-ops">
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                    Global Consistency
+                                </h4>
+                                <p>Standardized patterns ensure uniform quality and approach across geographies, business units, and teams.</p>
+                            </div>
+                            
+                            <div class="key-point key-point-ops">
+                                <h4>
+                                    <div class="point-icon icon-ops">
+                                        <i class="fas fa-handshake"></i>
+                                    </div>
+                                    Optimal Handoff Points
+                                </h4>
+                                <p>Define precisely where AI should handle repetitive cognitive tasks and where human judgment, creativity, and relationship management should take over.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefits-section">
+                            <h3><i class="fas fa-chart-bar"></i> Operational Impact Examples</h3>
+                            <div class="benefits-grid">
+                                <div class="benefit-card">
+                                    <div class="benefit-icon benefit-ops">
+                                        <i class="fas fa-file-contract"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h4>Contract Analysis</h4>
+                                        <p>AI identifies standard clauses and potential issues; humans focus on negotiation strategy and relationship management.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="benefit-card">
+                                    <div class="benefit-icon benefit-ops">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h4>Risk Assessment</h4>
+                                        <p>AI aggregates and analyzes data patterns; humans apply contextual judgment and make final risk decisions.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="benefit-card">
+                                    <div class="benefit-icon benefit-ops">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h4>Reporting & Analysis</h4>
+                                        <p>AI generates data insights and draft reports; humans add strategic interpretation and narrative for stakeholders.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comparison Section -->
+        <div class="comparison-section">
+            <h2><i class="fas fa-columns"></i> Stakeholder Communication Matrix</h2>
+            <p>How messaging shifts across different stakeholder groups while maintaining consistent strategy</p>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Stakeholder</th>
+                        <th>Primary Concern</th>
+                        <th>Key Message Focus</th>
+                        <th>Success Metric</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="stakeholder-row row-executive">
+                        <td>Executives / Board</td>
+                        <td>ROI, Risk, Strategy</td>
+                        <td>Investment efficiency & capability multiplication</td>
+                        <td>Business impact, scalability</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4"><strong>Communication Approach:</strong> Strategic alignment, phased ROI, risk mitigation through existing systems</td>
+                    </tr>
+                    
+                    <tr class="stakeholder-row row-hr">
+                        <td>HR / Learning Leaders</td>
+                        <td>Talent development, engagement</td>
+                        <td>Career acceleration, skill relevance</td>
+                        <td>Adoption rates, competency growth</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4"><strong>Communication Approach:</strong> Modernizing pathways, psychological ownership, contextual learning</td>
+                    </tr>
+                    
+                    <tr class="stakeholder-row row-it">
+                        <td>IT / Technology Leaders</td>
+                        <td>Governance, security, complexity</td>
+                        <td>Simplified management, reduced shadow IT</td>
+                        <td>Compliance, system consolidation</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4"><strong>Communication Approach:</strong> Pattern-based governance, built-in security, approved alternatives</td>
+                    </tr>
+                    
+                    <tr class="stakeholder-row row-ops">
+                        <td>Operations / Business Leaders</td>
+                        <td>Productivity, quality, consistency</td>
+                        <td>Workflow improvement, global standards</td>
+                        <td>Process efficiency, quality metrics</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4"><strong>Communication Approach:</strong> Work integration, optimal handoffs, scalable consistency</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Takeaway Box -->
+        <div class="takeaway-box">
+            <h3><i class="fas fa-lightbulb"></i> Strategic Communication Insight</h3>
+            <p style="font-size: 1.2rem; margin-top: 15px;">Effective AI transformation requires <strong>tailored messaging</strong> that speaks to each stakeholder group's unique concerns while maintaining a consistent underlying strategy. The pattern-based approach provides the flexibility to address different priorities—from executive ROI to IT governance to operational productivity—while ensuring all groups are aligned toward the same transformation outcome.</p>
+            <p style="margin-top: 20px; font-weight: 600; color: var(--executive);">
+                <i class="fas fa-check-circle"></i> One strategy, four stakeholder lenses, unified transformation.
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-logo">
+                <i class="fas fa-robot"></i>
+                Stakeholder-Specific AI Articulation Framework
+            </div>
+            <p>Tailored communication strategies for AI transformation across organizational roles</p>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--gray);">
+                Designed for executives, change agents, and transformation leaders
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabs = document.querySelectorAll('.stakeholder-tab');
+            const contents = document.querySelectorAll('.stakeholder-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+            
+            // Add hover effects to key points and pattern items
+            const interactiveItems = document.querySelectorAll('.key-point, .pattern-item, .benefit-card');
+            interactiveItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = this.classList.contains('pattern-item') 
+                        ? 'translateX(8px)' 
+                        : 'translateY(-10px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Highlight text on hover
+            const highlights = document.querySelectorAll('.highlight');
+            highlights.forEach(highlight => {
+                highlight.addEventListener('mouseenter', function() {
+                    this.style.background = 'rgba(255, 255, 255, 0.9)';
+                    this.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                });
+                
+                highlight.addEventListener('mouseleave', function() {
+                    this.style.background = 'rgba(255, 255, 255, 0.7)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Auto-rotate tabs for demonstration (optional)
+            let currentTab = 0;
+            function rotateTabs() {
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                
+                tabs[currentTab].classList.add('active');
+                const target = tabs[currentTab].getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+                
+                currentTab = (currentTab + 1) % tabs.length;
+            }
+            
+            // Uncomment for auto-rotation (for presentations)
+            // setInterval(rotateTabs, 8000);
+        });
+    </script>
+</body>
+</html>
